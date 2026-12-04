@@ -1,0 +1,13 @@
+<h2>マイページ画面</h2>
+
+<p>ようこそ、<%= current_user.name %> さん！</p>
+
+<p>メールアドレス: <%= current_user.email %></p>
+
+<%= button_to "ログアウト",
+    destroy_user_session_path,
+    method: :delete %>
+
+<br>
+
+<%= link_to "トップ画面に戻る", root_path %>
