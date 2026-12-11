@@ -1,0 +1,22 @@
+<h2>ログイン</h2>
+
+<%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+
+  <div>
+    <%= f.label :name, "名前" %><br>
+    <%= f.text_field :name, autofocus: true, autocomplete: "username" %>
+  </div>
+
+  <div>
+    <%= f.label :password, "パスワード" %><br>
+    <%= f.password_field :password, autocomplete: "current-password" %>
+  </div>
+
+  <div>
+    <%= f.submit "ログイン" %>
+  </div>
+
+<% end %>
+
+<%= link_to "サインアップ", new_user_registration_path %><br>
+<%= link_to "トップ画面に戻る", root_path %>

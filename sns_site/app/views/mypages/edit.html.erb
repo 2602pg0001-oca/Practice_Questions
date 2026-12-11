@@ -1,0 +1,21 @@
+<h2>プロフィール編集</h2>
+
+<%= form_with model: current_user, url: my_page_path, method: :patch do |f| %>
+
+  <div class="field">
+    <%= f.label :name, "名前" %><br>
+    <%= f.text_field :name %>
+  </div>
+
+  <div class="field">
+    <%= f.label :content, "自己紹介" %><br>
+    <%= f.text_area :content %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "更新する" %>
+  </div>
+
+<% end %>
+
+<%= link_to "マイページに戻る", my_page_path %>

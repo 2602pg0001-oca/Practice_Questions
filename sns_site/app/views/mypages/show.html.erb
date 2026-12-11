@@ -1,0 +1,19 @@
+<h2>マイページ</h2>
+
+<p>名前: <%= current_user.name %></p>
+
+<p>メールアドレス: <%= current_user.email %></p>
+
+<p>自己紹介:</p>
+<p><%= current_user.content %></p>
+
+<%= link_to "プロフィール編集", edit_my_page_path %>
+<br>
+
+<%= link_to "投稿一覧", posts_path %>
+<br>
+
+<%= link_to "お気に入り一覧", favorites_path %>
+<br>
+
+<%= link_to "トップ画面", root_path %>
