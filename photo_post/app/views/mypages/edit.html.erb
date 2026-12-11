@@ -1,0 +1,30 @@
+
+<h1>ユーザ編集</h1>
+
+<%= form_with model: @user, url: mypage_path, method: :patch do |f| %>
+
+  <% if @user.errors.any? %>
+    <div class="error">
+      <% @user.errors.full_messages.each do |message| %>
+        <p><%= message %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :name, "名前" %><br>
+    <%= f.text_field :name %>
+  </div>
+
+  <div class="field">
+    <%= f.label :icon, "アイコン画像" %><br>
+    <%= f.file_field :icon %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "更新" %>
+  </div>
+
+<% end %>
+
+<%= link_to "マイページに戻る", mypage_path %>

@@ -1,0 +1,31 @@
+
+<h1>投稿一覧</h1>
+
+<p><%= link_to "新規投稿", new_post_path %></p>
+
+<div class="posts">
+  <% @posts.each do |post| %>
+    <div class="post-card">
+
+      <h2><%= link_to post.title, post_path(post) %></h2>
+
+      <p>投稿者：<%= post.user.name %></p>
+
+      <% if post.image? %>
+        <%= image_tag post.image.url, class: "post-index-image" %>
+      <% else %>
+        <%= image_tag "NoImage.svg", class: "post-index-image" %>
+      <% end %>
+
+      <p><%= truncate(post.content, length: 100) %></p>
+
+      <% if post.user == current_user %>
+        <%= link_to "編集", edit_post_path(post) %>
+        <%= button_to "削除", post_path(post), method: :delete,
+              form: { data: { turbo_confirm: "削除しますか？" } } %>
+      <% end %>
+
+    </div>
+    <hr>
+  <% end %>
+</div>

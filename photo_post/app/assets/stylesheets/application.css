@@ -1,0 +1,165 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, "Noto Sans JP", sans-serif;
+  background-color: #ffffff;
+  color: #333333;
+}
+
+.navbar {
+  width: 100%;
+  min-height: 55px;
+  background-color: #0755a5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 75px;
+  padding: 12px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+.nav-logout {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 35px auto;
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+h2 {
+  font-size: 23px;
+}
+
+.field {
+  margin-bottom: 15px;
+}
+
+.field label {
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+  width: 300px;
+  max-width: 100%;
+  padding: 8px;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+}
+
+textarea {
+  height: 120px;
+}
+
+input[type="file"] {
+  margin-top: 5px;
+}
+
+input[type="submit"],
+button {
+  padding: 7px 15px;
+  cursor: pointer;
+}
+
+.profile {
+  margin-top: 25px;
+}
+
+.profile-icon {
+  width: 600px;
+  height: 600px;
+  max-width: 100%;
+  object-fit: cover;
+  border: 1px solid #cccccc;
+}
+
+.posts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.post-card {
+  width: 330px;
+  padding: 15px;
+  border: 1px solid #dddddd;
+  border-radius: 5px;
+}
+
+.post-card h2 a {
+  color: #0755a5;
+  text-decoration: none;
+}
+
+.post-index-image {
+  width: 300px;
+  height: 300px;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+.post-detail-image {
+  width: 600px;
+  height: 600px;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+.notice {
+  color: green;
+}
+
+.alert,
+.error {
+  color: red;
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .profile-icon,
+  .post-detail-image {
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+}
